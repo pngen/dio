@@ -1,4 +1,4 @@
-#![forbid(unsafe_code)]
+#![deny(unsafe_code)]
 #![warn(missing_docs, clippy::all)]
 //! # Deterministic Intelligence Orchestrator (DIO)
 //!
@@ -13,6 +13,12 @@ use parking_lot::RwLock;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use thiserror::Error;
+
+#[allow(unsafe_code)] // the OS random call in the vendored protocol file
+mod agios_wire;
+mod agios_wire_json;
+pub mod interface;
+mod wire_impls;
 
 // =============================================================================
 // ERROR TYPES
